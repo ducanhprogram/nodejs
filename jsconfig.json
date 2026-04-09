@@ -1,0 +1,19 @@
+// {
+//     "compilerOptions": {
+//         "baseUrl": "./src",
+//         "paths": {
+//             "@/*": ["./*"]
+//         }
+//     },
+//     "exclude": ["node_modules", "dist"]
+// }
+
+{
+    "compilerOptions": {
+        "module": "preserve",
+        "moduleResolution": "bundler",
+        "paths": {
+            "@/*": ["./src/*"]
+        }
+    }
+}

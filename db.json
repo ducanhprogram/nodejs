@@ -1,0 +1,62 @@
+{
+    "posts": [
+        {
+            "id": 1,
+            "title": "Tiêu đề bài viết 1",
+            "content": "Nội dùng bài viết 1",
+            "description": "Mô tả bài viết 1"
+        },
+        {
+            "id": 2,
+            "title": "Tiêu đề bài viết 2",
+            "content": "Nội dùng bài viết 2",
+            "description": "Mô tả bài viết 2"
+        },
+        {
+            "title": "Tiêu đề 3",
+            "id": 3,
+            "content": "Nội dùng bài viết 3",
+            "description": "Mô tả bài viết 3"
+        },
+        {
+            "title": "Tiêu đề 4",
+            "id": 5
+        },
+        {
+            "title": "Tiêu đề 6",
+            "description": "Mô tả 6",
+            "content": "Content 666",
+            "id": 6
+        },
+        {
+            "title": "Tiêu đề bài viết hôm nay",
+            "content": "Nội dung bài viết hôm nay",
+            "description": "Mô tả bài viết hôm nay",
+            "id": 7
+        },
+        {
+            "title": "Tiêu đề bài viết hôm nay",
+            "content": "Nội dung bài viết hôm nay",
+            "description": "Mô tả bài viết hôm nay",
+            "id": 8
+        }
+    ],
+
+    "comments": [
+        {
+            "id": 1,
+            "post_id": 2,
+            "content": "Bình luận 1"
+        },
+        {
+            "id": 2,
+            "post_id": 2,
+            "content": "Bình luận 2"
+        },
+        {
+            "id": 3,
+            "post_id": 3,
+            "content": "Bình luận 2"
+        }
+    ]
+}

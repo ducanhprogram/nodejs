@@ -1,0 +1,25 @@
+{
+    "type": "commonjs",
+    "dependencies": {
+        "@faker-js/faker": "^10.4.0",
+        "dotenv": "^17.4.0",
+        "ejs": "^5.0.1",
+        "express": "^5.2.1",
+        "express-ejs-layouts": "^2.5.1",
+        "express-validation": "^4.1.1",
+        "express-validator": "^7.3.1",
+        "i": "^0.3.7",
+        "module-alias": "^2.3.4",
+        "mysql2": "^3.20.0",
+        "nodemon": "^3.1.14"
+    },
+    "_moduleAliases": {
+        "@": "./src"
+    },
+    "scripts": {
+        "start": "nodemon --inspect ./server.js"
+    },
+    "devDependencies": {
+        "prettier-plugin-ejs": "^1.0.3"
+    }
+}

@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="/assets/css/admin/users/show.css" />
+
+<div class="content-header">
+    <h1>User Detail</h1>
+    <div>
+        <a href="/admin/users" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+        <a href="#" class="btn btn-primary">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3><%= user.name %></h3>
+    </div>
+    <div class="card-body">
+        <div class="detail-header">
+            <img src="<%= user.avatar %>" alt="<%= user.name %>" class="detail-avatar" />
+            <div class="detail-summary">
+                <h2><%= user.name %></h2>
+                <p>@<%= user.username %></p>
+                <span class="badge badge-success">Active</span>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Contact Information</h3>
+            <table class="detail-table">
+                <tr>
+                    <td><strong>Email:</strong></td>
+                    <td><%= user.email || "-" %></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="detail-section">
+            <h3>Account Information</h3>
+            <table class="detail-table">
+                <tr>
+                    <td><strong>Username:</strong></td>
+                    <td><%= user.username || "-" %></td>
+                </tr>
+                <tr>
+                    <td><strong>User ID:</strong></td>
+                    <td><%= user.id %></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

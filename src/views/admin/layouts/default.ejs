@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include("../partials/head.ejs") %>
+    </head>
+    <body>
+        <div class="app-container">
+            <%- include("../partials/sidebar.ejs") %>
+
+            <main class="content-wrapper">
+                <%- include("../partials/header.ejs") %>
+                <%- body %>
+                <%- include("../partials/footer.ejs") %>
+            </main>
+        </div>
+
+        <%- include("../partials/scripts.ejs") %>
+    </body>
+</html>
