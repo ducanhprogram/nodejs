@@ -24,8 +24,6 @@ app.set("views", "./src/views");
 // Set template engine
 app.use(expressLayouts);
 app.set("layout", "admin/layouts/default");
-app.set("layout extractStyles", true);
-app.set("layout extractScripts", true);
 
 app.use("/api/v1", router);
 app.use("/admin", handleAdminSidebar, adminRouter);

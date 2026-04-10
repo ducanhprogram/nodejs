@@ -1,53 +1,320 @@
-<link rel="stylesheet" href="/assets/css/admin/users/show.css" />
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>User Details | Admin Dashboard</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <link rel="stylesheet" href="assets/css/common.css" />
+    </head>
+    <body>
+        <div class="app-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">
+                    <h1>Admin Dashboard</h1>
+                </div>
 
-<div class="content-header">
-    <h1>User Detail</h1>
-    <div>
-        <a href="/admin/users" class="btn btn-secondary">
-            <i class="fas fa-arrow-left"></i> Back
-        </a>
-        <a href="#" class="btn btn-primary">
-            <i class="fas fa-edit"></i> Edit
-        </a>
-    </div>
-</div>
+                <nav class="sidebar-menu">
+                    <a href="index.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </a>
+                    <a href="categories.html" class="menu-item">
+                        <i class="fas fa-tags"></i>
+                        Categories
+                    </a>
+                    <a href="products.html" class="menu-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        Products
+                    </a>
+                    <a href="topics.html" class="menu-item">
+                        <i class="fas fa-bookmark"></i>
+                        Topics
+                    </a>
+                    <a href="posts.html" class="menu-item">
+                        <i class="fas fa-file-alt"></i>
+                        Posts
+                    </a>
+                    <a href="comments.html" class="menu-item">
+                        <i class="fas fa-comments"></i>
+                        Comments
+                    </a>
+                    <a href="users.html" class="menu-item active">
+                        <i class="fas fa-user"></i>
+                        Users
+                    </a>
+                    <a href="analytics.html" class="menu-item">
+                        <i class="fas fa-chart-bar"></i>
+                        Analytics
+                    </a>
+                    <a href="settings.html" class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </nav>
 
-<div class="card">
-    <div class="card-header">
-        <h3><%= user.name %></h3>
-    </div>
-    <div class="card-body">
-        <div class="detail-header">
-            <img src="<%= user.avatar %>" alt="<%= user.name %>" class="detail-avatar" />
-            <div class="detail-summary">
-                <h2><%= user.name %></h2>
-                <p>@<%= user.username %></p>
-                <span class="badge badge-success">Active</span>
-            </div>
+                <div class="user-profile" id="userProfileDropdown">
+                    <div class="avatar">JD</div>
+                    <div class="user-info">
+                        <p>John Doe</p>
+                        <small>Administrator</small>
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                        <div class="user-dropdown">
+                            <a href="account-settings.html" class="dropdown-item">
+                                <i class="fas fa-user-cog"></i> Account Settings
+                            </a>
+                            <a href="login.html" class="dropdown-item"> <i class="fas fa-sign-out-alt"></i> Logout </a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="content-wrapper">
+                <div class="content-header">
+                    <h1>User Detail</h1>
+                    <div>
+                        <a href="users.html" class="btn btn-secondary" id="backButton">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </a>
+                        <a href="#" class="btn btn-primary" id="editButton"> <i class="fas fa-edit"></i> Edit </a>
+                    </div>
+                </div>
+
+                <!-- User Details Container -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="itemTitle">Loading...</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="itemContent">
+                            <!-- Will be populated with JavaScript -->
+                            <div class="loading-spinner">Loading details...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Activity History</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="activity-list" id="activityList">
+                            <!-- Will be populated with JavaScript -->
+                        </ul>
+                    </div>
+                </div>
+            </main>
         </div>
 
-        <div class="detail-section">
-            <h3>Contact Information</h3>
-            <table class="detail-table">
-                <tr>
-                    <td><strong>Email:</strong></td>
-                    <td><%= user.email || "-" %></td>
-                </tr>
-            </table>
-        </div>
+        <script src="assets/js/common.js"></script>
 
-        <div class="detail-section">
-            <h3>Account Information</h3>
-            <table class="detail-table">
-                <tr>
-                    <td><strong>Username:</strong></td>
-                    <td><%= user.username || "-" %></td>
-                </tr>
-                <tr>
-                    <td><strong>User ID:</strong></td>
-                    <td><%= user.id %></td>
-                </tr>
-            </table>
-        </div>
-    </div>
-</div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Get user ID from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const userId = urlParams.get("id");
+
+                // Set edit button URL
+                const editButton = document.getElementById("editButton");
+                editButton.href = `edit-user.html?id=${userId}`;
+
+                // Load user details
+                loadUserDetails(userId);
+
+                // Load activity history
+                loadActivityHistory(userId);
+            });
+
+            // Load user details
+            function loadUserDetails(userId) {
+                // In a real application, this would fetch data from an API
+                // For demonstration, we'll use mock data
+
+                // Mock user data
+                const userData = {
+                    id: userId,
+                    name: "John Doe",
+                    username: "johndoe",
+                    email: "john.doe@example.com",
+                    role: "Administrator",
+                    status: "Active",
+                    lastLogin: "Today, 09:45 AM",
+                    dateCreated: "2023-05-15",
+                    phone: "+1 (555) 123-4567",
+                    address: "123 Main St, City, Country",
+                };
+
+                // Update page title and header
+                document.title = `User: ${userData.name} | Admin Dashboard`;
+                document.getElementById("itemTitle").textContent = userData.name;
+
+                // Create user detail HTML
+                const userHTML = `
+                    <div class="detail-header" style="display: flex; align-items: center; margin-bottom: 20px;">
+                        <div class="avatar" style="width: 64px; height: 64px; font-size: 24px;">
+                            ${userData.name
+                                .split(" ")
+                                .map((n) => n[0])
+                                .join("")}
+                        </div>
+                        <div style="margin-left: 20px;">
+                            <h2 style="margin: 0;">${userData.name}</h2>
+                            <p style="margin: 5px 0; color: #666;">@${userData.username}</p>
+                            <span class="badge badge-success">${userData.status}</span>
+                            <span class="badge" style="background-color: rgba(58, 134, 255, 0.1); color: #3a86ff;">${
+                                userData.role
+                            }</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Contact Information</h3>
+                        <table class="detail-table">
+                            <tr>
+                                <td><strong>Email:</strong></td>
+                                <td>${userData.email}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phone:</strong></td>
+                                <td>${userData.phone}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Address:</strong></td>
+                                <td>${userData.address}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Account Information</h3>
+                        <table class="detail-table">
+                            <tr>
+                                <td><strong>Username:</strong></td>
+                                <td>${userData.username}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Role:</strong></td>
+                                <td>${userData.role}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Status:</strong></td>
+                                <td>${userData.status}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Date Created:</strong></td>
+                                <td>${formatDate(userData.dateCreated)}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Last Login:</strong></td>
+                                <td>${userData.lastLogin}</td>
+                            </tr>
+                        </table>
+                    </div>
+                `;
+
+                document.getElementById("itemContent").innerHTML = userHTML;
+            }
+
+            // Load activity history
+            function loadActivityHistory(userId) {
+                // In a real application, this would fetch data from an API
+                // For demonstration, we'll use mock data
+
+                const activityData = [
+                    {
+                        action: "Account Created",
+                        date: "2023-05-15 14:30",
+                        user: "Admin",
+                    },
+                    {
+                        action: "Profile Updated",
+                        date: "2023-06-20 10:15",
+                        user: "John Doe",
+                    },
+                    {
+                        action: "Role changed to Administrator",
+                        date: "2023-06-25 09:45",
+                        user: "Admin",
+                    },
+                    {
+                        action: "Last Login",
+                        date: "2023-07-18 09:45",
+                        user: "John Doe",
+                    },
+                ];
+
+                // Generate HTML for activity list
+                const activityHTML = activityData
+                    .map(
+                        (activity) => `
+                    <li style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div>
+                                <i class="fas fa-history" style="color: #3a86ff; margin-right: 10px;"></i>
+                                <strong>${activity.action}</strong> by ${activity.user}
+                            </div>
+                            <div style="color: #666;">
+                                ${formatDate(activity.date, {
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                })}
+                            </div>
+                        </div>
+                    </li>
+                `,
+                    )
+                    .join("");
+
+                document.getElementById("activityList").innerHTML = activityHTML;
+            }
+        </script>
+
+        <style>
+            /* Additional styles for the detail page */
+            .detail-section {
+                margin-bottom: 30px;
+            }
+
+            .detail-section h3 {
+                font-size: 18px;
+                color: #333;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .detail-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .detail-table td {
+                padding: 10px 0;
+                border-bottom: 1px solid #f5f5f5;
+            }
+
+            .detail-table td:first-child {
+                width: 150px;
+                color: #666;
+            }
+
+            .activity-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .loading-spinner {
+                text-align: center;
+                padding: 40px;
+                color: #666;
+            }
+        </style>
+    </body>
+</html>
