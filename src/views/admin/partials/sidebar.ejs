@@ -1,8 +1,13 @@
+
+
 <aside class="sidebar">
     <% const currentPath = typeof path === "string" ? path : ""; %>
     <% const items = Array.isArray(sidebarItems) ? sidebarItems : []; %>
     <div class="sidebar-logo">
         <h1>Admin Dashboard</h1>
+        <%  if(auth) { %>
+        <p>Hi, <%=  auth.email %> </p>
+        <% } %>
     </div>
 
     <nav class="sidebar-menu">
@@ -20,32 +25,12 @@
 
         <% } %>
 
-         <a href="settings.html" class="menu-item">
+         <a href="/admin/settings" class="menu-item">
             <i class="fas fa-cog"></i>
             Settings
         </a>
 
-        <!-- <a href="products.html" class="menu-item">
-            <i class="fas fa-shopping-cart"></i>
-            Products
-        </a>
-        <a href="topics.html" class="menu-item">
-            <i class="fas fa-bookmark"></i>
-            Topics
-        </a>
-        <a href="posts.html" class="menu-item">
-            <i class="fas fa-file-alt"></i>
-            Posts
-        </a>
-        <a href="comments.html" class="menu-item">
-            <i class="fas fa-comments"></i>
-            Comments
-        </a>
-
-        <a href="analytics.html" class="menu-item">
-            <i class="fas fa-chart-bar"></i>
-            Analytics
-        </a> -->
+     
        
     </nav>
 
@@ -57,8 +42,17 @@
         </div>
         <i class="fas fa-chevron-down dropdown-icon"></i>
         <div class="user-dropdown">
-            <a href="account-settings.html" class="dropdown-item"> <i class="fas fa-user-cog"></i> Account Settings </a>
-            <a href="login.html" class="dropdown-item"> <i class="fas fa-sign-out-alt"></i> Logout </a>
+            <a href="/admin/account-settings" class="dropdown-item"> <i class="fas fa-user-cog"></i> Account Settings </a>
+            <form method="POST" action="/admin/logout?_method=DELETE">
+                <button type="submit" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+            <!-- <a href="/admin/login" class="dropdown-item"> <i class="fas fa-sign-out-alt"></i> Logout </a> -->
         </div>
     </div>
 </aside>
+
+
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/dashboard.js"></script>

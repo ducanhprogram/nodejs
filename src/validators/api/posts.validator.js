@@ -1,5 +1,5 @@
 const { checkSchema } = require("express-validator");
-const handleValidationErrors = require("./handleValidationError");
+const handleValidationErrors = require("./handleValidationErrorsjs");
 
 exports.createPost = [
     checkSchema({

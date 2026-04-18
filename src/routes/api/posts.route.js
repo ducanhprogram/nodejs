@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const postsController = require("@/controllers/api/posts.controller");
-const postValidators = require("@/validators/posts.validator");
+const postValidators = require("@/validators/api/posts.validator");
 
 router.get("/", postsController.getAllPosts);
 

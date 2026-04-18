@@ -1,12 +1,9 @@
-<% layout("admin/layouts/default") %>
 <%
     pageTitle = pageTitle || "Users";
-    pageStyles = ["common", "index-users"];
-    pageScripts = ["common", "validation", "index-users"];
+   
 %>
 <div class="content-header">
-    <h1>Users</h1>
-    <a href="create-user.html" class="btn btn-primary"><i class="fas fa-plus"></i> Add New User</a>
+    <a href="/admin/users/create" class="btn btn-primary"><i class="fas fa-plus"></i> Add New User</a>
 </div>
 
 <div class="filter-bar">
@@ -66,7 +63,11 @@
             <tr data-id="<%= user.id %>">
                 <td>
                     <div style="display: flex; align-items: center">
-                        <img src="<%= user.avatar || 'https://via.placeholder.com/50' %>" alt="<%= user.name %>" class="item-image" />
+                        <img
+                            src="<%= user.avatar || 'https://via.placeholder.com/50' %>"
+                            alt="<%= user.name %>"
+                            class="item-image"
+                        />
                         <div style="margin-left: 15px">
                             <div class="item-title"><%= user.name %></div>
                             <div class="item-subtitle"><%= user.username || "—" %></div>

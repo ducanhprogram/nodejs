@@ -6,7 +6,7 @@
 const validationPatterns = {
     email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
     password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/,
-    name: /^[a-zA-Z\s'-]{2,50}$/,
+    name: /^[\p{L}\s'-]{2,50}$/u,
     username: /^[a-zA-Z0-9_-]{3,20}$/,
     phone: /^\+?[0-9]{10,15}$/,
     numeric: /^[0-9]+$/,

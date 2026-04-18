@@ -1,0 +1,6 @@
+<%
+    const scripts = Array.isArray(pageScripts) ? pageScripts : ["common"];
+    for (const script of scripts) {
+%>
+<script src="/assets/js/<%= script %>.js"></script>
+<% } %>

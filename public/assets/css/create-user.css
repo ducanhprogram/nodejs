@@ -1,0 +1,13 @@
+.checkbox-group {
+    margin-bottom: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.form-help-text {
+    margin-top: 5px;
+    color: #666;
+    font-size: 13px;
+}

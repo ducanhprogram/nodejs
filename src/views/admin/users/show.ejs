@@ -1,15 +1,5 @@
-<% layout("admin/layouts/default") %>
-<%
-    pageTitle = pageTitle || "User Details";
-    pageStyles = ["common", "show-user"];
-    pageScripts = ["common", "show-user"];
-    const initials = (user.name || "?")
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase();
-%>
+<% pageTitle = pageTitle || "User Details"; const initials = (user.name || "?") .split(" ") .map((n) => n[0]) .join("")
+.slice(0, 2) .toUpperCase(); %>
 <div id="userDetailRoot" data-user-id="<%= user.id %>">
     <div class="content-header">
         <h1>User Detail</h1>

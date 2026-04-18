@@ -2,7 +2,7 @@ const sidebarItems = [
     {
         title: "Dashboard",
         icon: "fa-home",
-        path: "", // -> /admin
+        path: "/dashboard", // -> /admin
     },
     {
         title: "Users",

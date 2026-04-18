@@ -20,6 +20,24 @@ class UserService {
         }
     }
 
+    async getByEmail(email) {
+        try {
+            const user = await userModel.findByEmail(email);
+            return user;
+        } catch (error) {
+            throw new Error("Lỗi khi tìm user: " + error.message);
+        }
+    }
+
+    async getByEmailAndPassword(email, password) {
+        try {
+            const user = await userModel.findByEmailAndPassword(email, password);
+            return user;
+        } catch (error) {
+            throw new Error("Lỗi khi tìm user: " + error.message);
+        }
+    }
+
     async create(data) {
         try {
             const newUser = await userModel.create(data);

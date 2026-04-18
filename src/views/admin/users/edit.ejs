@@ -1,25 +1,20 @@
-<% layout("admin/layouts/default") %>
-<%
-    pageTitle = "Edit User";
-    pageStyles = ["common", "edit-user"];
-    pageScripts = ["common", "validation", "edit-user"];
+<%  
+    pageTitle = "Edit user"
 %>
+
 <div class="content-header">
     <h1>Edit User</h1>
-    <div>
-        <a href="/admin/users" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Users</a>
-        <a href="#" class="btn btn-danger" id="deleteUserBtn" style="margin-left: 10px">
-            <i class="fas fa-trash"></i> Delete User
-        </a>
-    </div>
+    <a href="/admin/users" class="btn btn-secondary"> <i class="fas fa-arrow-left"></i> Back to Users </a>
 </div>
 
+<!-- Success Message -->
 <div id="successMessage" class="message message-success" style="display: none">
     <i class="fas fa-check-circle"></i>
     <span data-message-text>User has been updated successfully.</span>
 </div>
 
-<form id="editUserForm" class="card">
+<!-- Edit User Form -->
+<form id="editUserForm" class="card" method="post" action="/admin/users/<%= old?.id %>?_method=PUT">
     <div class="card-header">
         <h3>User Information</h3>
     </div>
@@ -28,28 +23,63 @@
             <h3>Personal Information</h3>
             <div class="form-group">
                 <label for="userName">Full Name*</label>
-                <input type="text" id="userName" name="userName" class="form-control" required data-validate="name" />
-                <span class="error-text" id="userNameError"></span>
+                <input
+                    type="text"
+                    id="userName"
+                    name="name"
+                    value="<%= old?.name %>"
+                    class="form-control"
+                    required
+                    data-validate="name"
+                />
+                <% if (errors?.name) { %>
+                <span class="error-text" id="userNameError"> <%= errors.name %> </span>
+                <% } %>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="userEmail">Email*</label>
-                    <input type="email" id="userEmail" name="userEmail" class="form-control" required />
-                    <span class="error-text" id="userEmailError"></span>
+                    <input
+                        type="email"
+                        id="userEmail"
+                        name="email"
+                        value="<%= old?.email %>"
+                        class="form-control"
+                        required
+                    />
+                    <% if (errors?.email) { %>
+                    <span class="error-text" id="userEmailError"> <%= errors.email %> </span>
+                    <% } %>
                 </div>
 
                 <div class="form-group">
                     <label for="userPhone">Phone</label>
-                    <input type="tel" id="userPhone" name="userPhone" class="form-control" data-validate="phone" />
-                    <span class="error-text" id="userPhoneError"></span>
+                    <input
+                        type="tel"
+                        id="userPhone"
+                        name="phone"
+                        value="<%= old?.phone %>"
+                        class="form-control"
+                        data-validate="phone"
+                    />
+                    <% if (errors?.phone) { %>
+                    <span class="error-text" id="userPhoneError"> <%= errors.phone %> </span>
+                    <% } %>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="userAddress">Address</label>
-                <textarea id="userAddress" name="userAddress" class="form-control" rows="2"></textarea>
-                <span class="error-text" id="userAddressError"></span>
+                <textarea
+                    id="userAddress"
+                    name="address"
+                    class="form-control"
+                    rows="2"
+                ><%= old?.address %></textarea>
+                <% if (errors?.address) { %>
+                <span class="error-text" id="userAddressError"> <%= errors.address %> </span>
+                <% } %>
             </div>
         </div>
 
@@ -60,80 +90,100 @@
                 <input
                     type="text"
                     id="userUsername"
-                    name="userUsername"
+                    name="username"
+                    value="<%= old?.username %>"
                     class="form-control"
                     required
                     data-validate="username"
                 />
-                <span class="error-text" id="userUsernameError"></span>
+                <% if (errors?.username) { %>
+                <span class="error-text" id="userUsernameError"> <%= errors.username %> </span>
+                <% } %>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="userRole">Role*</label>
-                    <select id="userRole" name="userRole" class="form-control" required>
-                        <option value="">Select Role</option>
-                        <option value="admin">Administrator</option>
-                        <option value="editor">Editor</option>
-                        <option value="viewer">Viewer</option>
+                    <select id="userRole" name="role" class="form-control" required>
+                   
+                        <%
+                            const options = [
+                                {title: "Select Role", value: ""},
+                                {title: "Administrator", value:"admin" },
+                                {title: "Editor", value:"editor" },
+                                {title: "viewer", value:"viewer" },
+                            ] 
+
+                            for(let option of options) {
+                         %>
+                            <option value="<%= option.value %>" <%= option.value === old?.role ? "selected" : ""  %>> <%= option.title %></option>
+
+                         <% } %>
                     </select>
-                    <span class="error-text" id="userRoleError"></span>
+                    <% if (errors?.role) { %>
+                    <span class="error-text" id="userRoleError"> <%= errors.role %> </span>
+                    <% } %>
                 </div>
 
                 <div class="form-group">
                     <label for="userStatus">Status*</label>
-                    <select id="userStatus" name="userStatus" class="form-control" required>
+                    <select id="userStatus" name="status" class="form-control" required>
                         <option value="">Select Status</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                        <option value="pending">Pending</option>
+                        <option value="active"   <%= old?.status === 'active'   ? 'selected' : '' %>>Active</option>
+                        <option value="inactive" <%= old?.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                        <option value="pending"  <%= old?.status === 'pending'  ? 'selected' : '' %>>Pending</option>
                     </select>
-                    <span class="error-text" id="userStatusError"></span>
+                    <% if (errors?.status) { %>
+                    <span class="error-text" id="userStatusError"> <%= errors.status %> </span>
+                    <% } %>
                 </div>
-            </div>
-
-            <div class="form-group">
-                <label for="dateCreated">Date Created</label>
-                <input type="text" id="dateCreated" class="form-control" readonly disabled />
-            </div>
-
-            <div class="form-group">
-                <label for="lastLogin">Last Login</label>
-                <input type="text" id="lastLogin" class="form-control" readonly disabled />
             </div>
         </div>
 
         <div class="form-section">
-            <h3>Change Password</h3>
-            <p class="form-help-text">Leave blank to keep the current password</p>
+            <h3>Password</h3>
+            <p class="form-help-text" style="color: #666; font-size: 13px; margin-bottom: 10px">
+                Leave blank to keep the current password.
+            </p>
             <div class="form-row">
                 <div class="form-group">
                     <label for="userPassword">New Password</label>
-                    <input type="password" id="userPassword" name="userPassword" class="form-control" data-validate="password" />
-                    <span class="error-text" id="userPasswordError"></span>
+                    <input
+                        type="password"
+                        id="userPassword"
+                        name="password"
+                        class="form-control"
+                        data-validate="password"
+                    />
+                    <% if (errors?.password) { %>
+                    <span class="error-text" id="userPasswordError"> <%= errors.password %> </span>
+                    <% } %>
                 </div>
 
                 <div class="form-group">
                     <label for="userConfirmPassword">Confirm New Password</label>
-                    <input type="password" id="userConfirmPassword" name="userConfirmPassword" class="form-control" />
-                    <span class="error-text" id="userConfirmPasswordError"></span>
+                    <input
+                        type="password"
+                        id="userConfirmPassword"
+                        name="userConfirmPassword"
+                        class="form-control"
+                    />
+                    <% if (errors?.confirmPassword) { %>
+                    <span class="error-text" id="userConfirmPasswordError"> <%= errors.confirmPassword %> </span>
+                    <% } %>
                 </div>
             </div>
-            <p class="form-help-text">
+            <p class="form-help-text" style="color: #666; font-size: 13px; margin-top: 5px">
                 Password must be at least 8 characters and include uppercase, lowercase, number, and special character.
             </p>
         </div>
 
         <div class="form-section">
-            <h3>Email Notifications</h3>
+            <h3>Notification Settings</h3>
             <div class="form-group">
                 <div class="checkbox-group">
-                    <input type="checkbox" id="emailNotifications" name="emailNotifications" checked />
-                    <label for="emailNotifications">Send email notifications to this user</label>
-                </div>
-                <div class="checkbox-group">
                     <input type="checkbox" id="adminNotifications" name="adminNotifications" />
-                    <label for="adminNotifications">Notify administrators about changes to this user</label>
+                    <label for="adminNotifications">Notify administrators about this update</label>
                 </div>
             </div>
         </div>
@@ -145,15 +195,74 @@
     </div>
 </form>
 
-<div class="modal" id="confirmDeleteModal">
-    <div class="modal-content">
-        <h3 class="modal-title">Confirm Delete</h3>
-        <div class="modal-body">
-            Are you sure you want to delete user "<span id="deleteUserName"></span>"? This action cannot be undone.
-        </div>
-        <div class="modal-footer">
-            <button type="button" id="cancelDelete" class="btn btn-secondary" data-cancel>Cancel</button>
-            <button type="button" id="confirmDelete" class="btn btn-danger" data-confirm>Delete</button>
-        </div>
-    </div>
-</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        initFormValidation("editUserForm");
+
+        document.getElementById("editUserForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (validateForm("editUserForm")) {
+                const password = document.getElementById("userPassword").value;
+                const confirmPassword = document.getElementById("userConfirmPassword").value;
+
+                // Chá»‰ validate náº¿u cÃ³ nháº­p password má»›i
+                if (password && password !== confirmPassword) {
+                    showError(document.getElementById("userConfirmPassword"), "Passwords do not match.");
+                    return;
+                }
+
+                console.log("Updating user...");
+
+                const formData = {
+                    name: document.getElementById("userName").value,
+                    username: document.getElementById("userUsername").value,
+                    email: document.getElementById("userEmail").value,
+                    phone: document.getElementById("userPhone").value,
+                    address: document.getElementById("userAddress").value,
+                    role: document.getElementById("userRole").value,
+                    status: document.getElementById("userStatus").value,
+                    notifyAdmin: document.getElementById("adminNotifications").checked,
+                };
+
+                console.log("Form data:", formData);
+
+                showMessage("successMessage", "User has been updated successfully.", 3000);
+
+                setTimeout(() => {
+                    window.location.href = "/admin/users";
+                }, 2000);
+            }
+        });
+
+        document.getElementById("cancelBtn").addEventListener("click", function () {
+            window.location.href = "/admin/users";
+        });
+
+        document.getElementById("userConfirmPassword").addEventListener("blur", function () {
+            const password = document.getElementById("userPassword").value;
+            const confirmPassword = this.value;
+
+            if (password && password !== confirmPassword) {
+                showError(this, "Passwords do not match.");
+            }
+        });
+    });
+</script>
+
+<style>
+    .checkbox-group {
+        margin-bottom: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        margin-right: 8px;
+    }
+
+    .form-help-text {
+        margin-top: 5px;
+        color: #666;
+        font-size: 13px;
+    }
+</style>
+
